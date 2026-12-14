@@ -1,0 +1,10 @@
+{
+  "properties": [
+    { "name": "clients.customer-service.base-url", "type": "java.lang.String", "description": "Base URL of customer-service.", "defaultValue": "http://localhost:8081" },
+    { "name": "clients.customer-service.connect-timeout-ms", "type": "java.lang.Long", "description": "Connect timeout for REST calls, in milliseconds.", "defaultValue": 2000 },
+    { "name": "clients.customer-service.read-timeout-ms", "type": "java.lang.Long", "description": "Read timeout for REST calls, in milliseconds.", "defaultValue": 4000 },
+    { "name": "clients.notification-service.base-url", "type": "java.lang.String", "description": "Base URL of notification-service.", "defaultValue": "http://localhost:8083" },
+    { "name": "clients.notification-service.connect-timeout-ms", "type": "java.lang.Long", "description": "Connect timeout for notification-service calls, in milliseconds.", "defaultValue": 2000 },
+    { "name": "clients.notification-service.read-timeout-ms", "type": "java.lang.Long", "description": "Read timeout for notification-service calls, in milliseconds.", "defaultValue": 4000 }
+  ]
+}
