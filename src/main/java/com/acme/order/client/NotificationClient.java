@@ -32,10 +32,10 @@ public class NotificationClient {
 
     public void sendOrderConfirmation(SendNotificationRequest request) {
         String url = baseUrl + "/api/v1/notifications/send";
-        log.info("Calling notification-service: POST {} (customerId={})", url, request.customerId());
+        log.info("Calling notification-service: POST {} (customerId={})", url, request.custId());
         try {
             restTemplate.postForEntity(url, request, Void.class);
-            log.info("Order confirmation dispatched for customerId={}", request.customerId());
+            log.info("Order confirmation dispatched for customerId={}", request.custId());
         } catch (HttpStatusCodeException ex) {
             // A changed API is not a temporary outage: fail the order loudly instead of dropping notifications.
             if (contract.endpointRemoved(ContractConfig.SEND_NOTIFICATION)) {
@@ -49,10 +49,10 @@ public class NotificationClient {
                 throw new DownstreamServiceException("notification-service rejected the order confirmation ("
                         + ex.getStatusCode().value() + "): " + ex.getResponseBodyAsString(), ex);
             }
-            log.error("Failed to dispatch order confirmation for customerId={}", request.customerId(), ex);
+            log.error("Failed to dispatch order confirmation for customerId={}", request.custId(), ex);
         } catch (RestClientException ex) {
             // Notifications are best-effort: log and continue, do not fail the order.
-            log.error("Failed to dispatch order confirmation for customerId={}", request.customerId(), ex);
+            log.error("Failed to dispatch order confirmation for customerId={}", request.custId(), ex);
         }
     }
 }
