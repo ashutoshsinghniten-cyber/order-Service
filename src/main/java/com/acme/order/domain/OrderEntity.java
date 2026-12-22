@@ -23,6 +23,12 @@ public class OrderEntity {
     @Column(name = "customer_id", nullable = false)
     private Long customerId;
 
+    @Column(name = "product_id", nullable = false)
+    private Long productId;
+
+    @Column(name = "quantity", nullable = false)
+    private Integer quantity;
+
     @Column(name = "customer_name", length = 150)
     private String customerName;
 
@@ -70,6 +76,22 @@ public class OrderEntity {
 
     public void setCustomerId(Long customerId) {
         this.customerId = customerId;
+    }
+
+    public Long getProductId() {
+        return productId;
+    }
+
+    public void setProductId(Long productId) {
+        this.productId = productId;
+    }
+
+    public Integer getQuantity() {
+        return quantity;
+    }
+
+    public void setQuantity(Integer quantity) {
+        this.quantity = quantity;
     }
 
     public String getCustomerName() {

@@ -20,11 +20,15 @@ spring:
 
 clients:
   customer-service:
-    base-url: ${CUSTOMER_SERVICE_URL:http://localhost:8081}
+    base-url: ${CUSTOMER_SERVICE_URL:http://localhost:8085}
     connect-timeout-ms: 2000
     read-timeout-ms: 4000
   notification-service:
-    base-url: ${NOTIFICATION_SERVICE_URL:http://localhost:8083}
+    base-url: ${NOTIFICATION_SERVICE_URL:http://localhost:8086}
+    connect-timeout-ms: 2000
+    read-timeout-ms: 4000
+  product-service:
+    base-url: ${PRODUCT_SERVICE_URL:http://localhost:8088}
     connect-timeout-ms: 2000
     read-timeout-ms: 4000
 

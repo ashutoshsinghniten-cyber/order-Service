@@ -11,6 +11,8 @@ public class OrderMapper {
         return new OrderResponse(
                 order.getId(),
                 order.getCustomerId(),
+                order.getProductId(),
+                order.getQuantity(),
                 order.getCustomerName(),
                 order.getCustomerEmail(),
                 order.getTotalAmount(),

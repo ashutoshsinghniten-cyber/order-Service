@@ -6,6 +6,8 @@ import java.time.Instant;
 public record OrderResponse(
         Long id,
         Long customerId,
+        Long productId,
+        Integer quantity,
         String customerName,
         String customerEmail,
         BigDecimal totalAmount,

@@ -33,6 +33,14 @@ public class GlobalExceptionHandler {
         return ResponseEntity.unprocessableEntity().body(body);
     }
 
+    @ExceptionHandler(InsufficientStockException.class)
+    public ResponseEntity<ApiError> handleInsufficientStock(InsufficientStockException ex, HttpServletRequest request) {
+        log.warn("Insufficient stock: {}", ex.getMessage());
+        ApiError body = ApiError.of(HttpStatus.UNPROCESSABLE_ENTITY.value(), "Unprocessable Entity",
+                ex.getMessage(), request.getRequestURI());
+        return ResponseEntity.unprocessableEntity().body(body);
+    }
+
     @ExceptionHandler(DownstreamServiceException.class)
     public ResponseEntity<ApiError> handleDownstream(DownstreamServiceException ex, HttpServletRequest request) {
         log.error("Downstream dependency failure: {}", ex.getMessage());

@@ -3,6 +3,9 @@ package com.acme.order.service;
 import com.acme.order.client.CustomerClient;
 import com.acme.order.client.CustomerDto;
 import com.acme.order.client.NotificationClient;
+import com.acme.order.client.ProductClient;
+import com.acme.order.client.ProductDto;
+import com.acme.order.client.ReserveStockRequest;
 import com.acme.order.client.SendNotificationRequest;
 import com.acme.order.domain.OrderEntity;
 import com.acme.order.dto.InvoiceResponse;
@@ -28,39 +31,49 @@ public class OrderService {
     private final OrderMapper mapper;
     private final CustomerClient customerClient;
     private final NotificationClient notificationClient;
+    private final ProductClient productClient;
 
     public OrderService(OrderRepository repository,
                         OrderMapper mapper,
                         CustomerClient customerClient,
-                        NotificationClient notificationClient) {
+                        NotificationClient notificationClient,
+                        ProductClient productClient) {
         this.repository = repository;
         this.mapper = mapper;
         this.customerClient = customerClient;
         this.notificationClient = notificationClient;
+        this.productClient = productClient;
     }
 
     @Transactional
     public OrderResponse createOrder(OrderRequest request) {
-        log.info("Creating order for customerId={}", request.customerId());
+        log.info("Creating order for customerId={} productId={}", request.customerId(), request.productId());
 
         // 1. Resolve customer from customer-service (API v1 contract).
         CustomerDto customer = customerClient.getCustomer(request.customerId());
 
-        // 2. Persist the order with a snapshot of customer contact details.
+        // 2. Resolve product from product-service and reserve the stock (API v1 contract).
+        ProductDto product = productClient.getProduct(request.productId());
+        productClient.reserveStock(request.productId(), new ReserveStockRequest(customer.getId(), request.quantity()));
+
+        // 3. Persist the order with a snapshot of customer contact details.
         OrderEntity order = new OrderEntity();
         order.setCustomerId(customer.getId());
+        order.setProductId(product.getId());
+        order.setQuantity(request.quantity());
         order.setCustomerName(customer.getFullName());
         order.setCustomerEmail(customer.getEmail());
         order.setTotalAmount(request.totalAmount());
         OrderEntity saved = repository.save(order);
         log.info("Persisted order id={} for customerId={}", saved.getId(), customer.getId());
 
-        // 3. Fan out an order-confirmation notification (forwards the email downstream).
+        // 4. Fan out an order-confirmation notification (forwards the email downstream).
         notificationClient.sendOrderConfirmation(new SendNotificationRequest(
                 customer.getId(),
                 customer.getEmail(),
                 "Order #" + saved.getId() + " confirmed",
-                "Hi " + customer.getFullName() + ", your order has been received."
+                "Hi " + customer.getFullName() + ", your order of " + request.quantity() + " x "
+                        + product.getName() + " has been received."
         ));
 
         return mapper.toResponse(saved);

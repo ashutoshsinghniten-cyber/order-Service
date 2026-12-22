@@ -1,0 +1,2 @@
+ALTER TABLE orders ADD COLUMN product_id BIGINT NOT NULL DEFAULT 0 AFTER customer_id;
+ALTER TABLE orders ADD COLUMN quantity INT NOT NULL DEFAULT 1 AFTER product_id;
