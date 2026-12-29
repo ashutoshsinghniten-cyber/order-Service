@@ -32,6 +32,13 @@ clients:
     connect-timeout-ms: 2000
     read-timeout-ms: 4000
 
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+  show-actuator: false
+
 management:
   endpoints:
     web:
